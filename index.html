@@ -4,18 +4,101 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Acme Analytics — Stop Guessing Where Your Budget Should Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #08080a;
+      --surface: #111114;
+      --surface-raised: #19191e;
+      --border: #2a2a32;
+      --text: #e8e6e3;
+      --text-muted: #8a8a96;
+      --accent: #00e87b;
+      --accent-dim: rgba(0, 232, 123, 0.12);
+      --accent-glow: rgba(0, 232, 123, 0.25);
+      --warm: #ff6b35;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
     *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
-      color: #1a1a2e;
-      line-height: 1.7;
-      background: #fff;
+      font-family: var(--sans);
+      color: var(--text);
+      line-height: 1.6;
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes grain {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-5%, -10%); }
+      30% { transform: translate(3%, -15%); }
+      50% { transform: translate(-10%, 5%); }
+      70% { transform: translate(8%, 10%); }
+      90% { transform: translate(-3%, 8%); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Grain overlay ── */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      animation: grain 8s steps(10) infinite;
     }
 
     /* ── Nav ── */
@@ -23,374 +106,593 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 1.25rem 2rem;
+      padding: 1.5rem 2.5rem;
+      animation: fadeIn 0.6s ease both;
     }
 
     .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #4f46e5;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--text);
       text-decoration: none;
-      letter-spacing: -0.5px;
+      font-style: italic;
     }
 
-    nav a.nav-cta {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #4f46e5;
-      text-decoration: none;
-      border: 2px solid #4f46e5;
-      padding: 0.5rem 1.25rem;
-      border-radius: 8px;
-      transition: background 0.2s, color 0.2s;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
     }
 
-    nav a.nav-cta:hover {
-      background: #4f46e5;
-      color: #fff;
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      font-size: 0.85rem !important;
+      font-weight: 700 !important;
+      color: var(--bg) !important;
+      background: var(--accent);
+      padding: 0.6rem 1.5rem;
+      border-radius: 6px;
+      transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px var(--accent-glow);
+      color: var(--bg) !important;
     }
 
     /* ── Hero ── */
     .hero {
-      text-align: center;
-      padding: 5rem 2rem 4rem;
-      max-width: 820px;
+      max-width: 1200px;
       margin: 0 auto;
+      padding: 6rem 2.5rem 5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+      min-height: 85vh;
+    }
+
+    .hero-content {
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
     }
 
     .hero-eyebrow {
-      display: inline-block;
-      background: #f0effe;
-      color: #4f46e5;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.35rem 1rem;
-      border-radius: 20px;
-      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
     }
 
     .hero h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -1.5px;
-      color: #1a1a2e;
+      font-family: var(--serif);
+      font-size: 4rem;
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      color: var(--text);
     }
 
-    .hero h1 span {
-      color: #4f46e5;
+    .hero h1 em {
+      color: var(--accent);
+      font-style: italic;
     }
 
-    .hero p {
-      margin-top: 1.5rem;
-      font-size: 1.2rem;
-      color: #555;
-      max-width: 620px;
-      margin-left: auto;
-      margin-right: auto;
+    .hero-sub {
+      margin-top: 1.75rem;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.7;
     }
 
     .hero .btn-group {
       margin-top: 2.5rem;
       display: flex;
       gap: 1rem;
-      justify-content: center;
       flex-wrap: wrap;
     }
 
     .hero .fine-print {
-      margin-top: 0.75rem;
-      font-size: 0.8rem;
-      color: #999;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.6;
     }
 
     .btn-primary {
       display: inline-block;
-      background: #4f46e5;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 0.85rem 2rem;
-      border-radius: 10px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
       text-decoration: none;
-      transition: background 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .btn-primary:hover {
-      background: #4338ca;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px var(--accent-glow);
     }
 
     .btn-secondary {
       display: inline-block;
-      background: #f0effe;
-      color: #4f46e5;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 0.85rem 2rem;
-      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
       text-decoration: none;
-      transition: background 0.2s;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, color 0.2s;
     }
 
     .btn-secondary:hover {
-      background: #e0defe;
+      border-color: var(--text-muted);
+      color: var(--text);
     }
 
-    /* ── Section shared ── */
-    section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4.5rem 2rem;
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
     }
 
-    .section-label {
-      text-transform: uppercase;
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card-title {
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 2px;
-      color: #4f46e5;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-card-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .hero-metric {
+      padding: 1rem;
+      background: var(--surface-raised);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-metric .value {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .hero-metric .value.green { color: var(--accent); }
+    .hero-metric .value.warm { color: var(--warm); }
+
+    .hero-metric .label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      font-weight: 500;
+    }
+
+    .hero-sparkline {
+      grid-column: 1 / -1;
+      padding: 1rem;
+      background: var(--surface-raised);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .sparkline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 0.75rem;
     }
 
+    .sparkline-header .label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .sparkline-header .value {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .sparkline-bar {
+      height: 32px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .sparkline-bar span {
+      flex: 1;
+      background: var(--accent);
+      border-radius: 2px 2px 0 0;
+      opacity: 0.4;
+      transition: opacity 0.3s;
+    }
+
+    .sparkline-bar span:nth-child(n+8) {
+      opacity: 0.7;
+    }
+
+    .sparkline-bar span:nth-child(n+10) {
+      opacity: 1;
+    }
+
+    .hero-card:hover .sparkline-bar span {
+      opacity: 0.8;
+    }
+
+    .hero-card:hover .sparkline-bar span:nth-child(n+10) {
+      opacity: 1;
+    }
+
+    /* ── Section shared ── */
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2.5rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
     .section-heading {
-      font-size: 2rem;
-      font-weight: 800;
+      font-family: var(--serif);
+      font-size: 2.75rem;
+      font-weight: 400;
       letter-spacing: -0.5px;
       margin-bottom: 1rem;
-      line-height: 1.2;
+      line-height: 1.15;
+      color: var(--text);
     }
 
     .section-sub {
-      font-size: 1.1rem;
-      color: #555;
-      max-width: 640px;
-      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
     }
 
     /* ── Pain Section ── */
     .pain {
-      background: #fafafa;
-    }
-
-    .pain-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4.5rem 2rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .pain-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
     }
 
     .pain-card {
-      background: #fff;
-      border: 1px solid #e8e8ee;
-      border-radius: 12px;
-      padding: 1.75rem;
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
+      background: var(--bg);
+      padding: 2.25rem;
+      transition: background 0.3s;
     }
 
-    .pain-icon {
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      background: #fef2f2;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
+    .pain-card:hover {
+      background: var(--surface-raised);
     }
 
     .pain-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      font-style: italic;
+      margin-bottom: 0.75rem;
+      color: var(--text);
     }
 
     .pain-card p {
       font-size: 0.9rem;
-      color: #666;
-      line-height: 1.5;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .pain-number {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-style: italic;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 1rem;
     }
 
     /* ── Use Cases ── */
     .use-cases-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
     }
 
     .use-case-card {
-      background: #fafafa;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 2rem;
-      border-left: 4px solid #4f46e5;
+      padding: 2.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .use-case-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .use-case-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .use-case-card:hover::before {
+      opacity: 1;
     }
 
     .use-case-card .scenario {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #4f46e5;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 0.75rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
     }
 
     .use-case-card h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
     }
 
     .use-case-card p {
-      font-size: 0.9rem;
-      color: #555;
+      font-size: 0.88rem;
+      color: var(--text-muted);
       line-height: 1.6;
     }
 
-    /* ── Skepticism ── */
+    /* ── Objections ── */
     .objections {
-      background: #1a1a2e;
-      color: #fff;
-    }
-
-    .objections-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4.5rem 2rem;
-    }
-
-    .objections .section-label {
-      color: #a5b4fc;
-    }
-
-    .objections .section-heading {
-      color: #fff;
-    }
-
-    .objections .section-sub {
-      color: #94a3b8;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .objections-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
     }
 
     .objection {
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 2rem;
+      padding: 2.25rem;
+      transition: border-color 0.3s;
+    }
+
+    .objection:hover {
+      border-color: var(--warm);
     }
 
     .objection .question {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-family: var(--serif);
+      font-size: 1.15rem;
       font-style: italic;
-      color: #e0e7ff;
-      margin-bottom: 0.75rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.4;
     }
 
     .objection .answer {
       font-size: 0.9rem;
-      color: #94a3b8;
-      line-height: 1.6;
+      color: var(--text-muted);
+      line-height: 1.7;
     }
 
-    /* ── How It Works ── */
+    .objection .answer strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── Steps ── */
     .steps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2rem;
-      counter-reset: step;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
     }
 
     .step {
-      text-align: center;
-      padding: 1.5rem;
+      padding: 2.5rem;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .step:last-child {
+      border-right: none;
     }
 
     .step-number {
-      width: 48px;
-      height: 48px;
-      background: #f0effe;
-      color: #4f46e5;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin: 0 auto 1rem;
+      font-family: var(--serif);
+      font-size: 4rem;
+      font-style: italic;
+      color: var(--accent-dim);
+      line-height: 1;
+      margin-bottom: 1.25rem;
     }
 
     .step h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
     }
 
     .step p {
-      font-size: 0.9rem;
-      color: #666;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
     }
 
     /* ── Social Proof ── */
     .proof {
-      background: #fafafa;
-    }
-
-    .proof-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4.5rem 2rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
     }
 
     .proof-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
     }
 
     .proof-card {
-      background: #fff;
-      border: 1px solid #e8e8ee;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 2rem;
+      padding: 2.25rem;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .proof-card:hover {
+      border-color: var(--text-muted);
+    }
+
+    .proof-card::before {
+      content: '\201C';
+      font-family: var(--serif);
+      font-size: 4rem;
+      color: var(--accent-dim);
+      position: absolute;
+      top: 0.75rem;
+      left: 1.5rem;
+      line-height: 1;
     }
 
     .proof-card blockquote {
-      font-size: 0.95rem;
-      color: #444;
-      font-style: italic;
-      line-height: 1.6;
-      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-style: normal;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      padding-top: 1.5rem;
     }
 
     .proof-card .attribution {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #888;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.5px;
     }
 
     /* ── ROI Calculator ── */
-    .roi-calc {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4.5rem 2rem;
+    .roi-calc .section-inner {
+      padding-bottom: 4rem;
     }
 
     .calc-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.1fr;
       gap: 3rem;
       align-items: start;
     }
@@ -398,31 +700,38 @@
     .calc-inputs {
       display: flex;
       flex-direction: column;
-      gap: 2rem;
+      gap: 2.5rem;
+      padding: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
     .slider-group label {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
     }
 
     .slider-value {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #4f46e5;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
     }
 
     .slider-group input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 8px;
-      border-radius: 4px;
-      background: #e8e8ee;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
       outline: none;
       cursor: pointer;
     }
@@ -430,23 +739,28 @@
     .slider-group input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: #4f46e5;
+      background: var(--accent);
       cursor: pointer;
-      border: 3px solid #fff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 10px var(--accent-glow);
+      transition: box-shadow 0.2s;
+    }
+
+    .slider-group input[type="range"]::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 20px var(--accent-glow);
     }
 
     .slider-group input[type="range"]::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: #4f46e5;
+      background: var(--accent);
       cursor: pointer;
-      border: 3px solid #fff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 10px var(--accent-glow);
     }
 
     .calc-results {
@@ -456,130 +770,166 @@
     }
 
     .result-card {
-      background: #fafafa;
-      border: 1px solid #e8e8ee;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.5rem;
-      text-align: center;
+      padding: 1.75rem;
+      text-align: left;
+      transition: border-color 0.3s;
+    }
+
+    .result-card:hover {
+      border-color: var(--text-muted);
     }
 
     .result-card.highlight {
-      background: #4f46e5;
-      border-color: #4f46e5;
+      background: var(--accent);
+      border-color: var(--accent);
       grid-column: 1 / -1;
     }
 
     .result-card .result-number {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #4f46e5;
+      font-family: var(--serif);
+      font-size: 2.25rem;
+      font-style: italic;
+      color: var(--accent);
       line-height: 1;
     }
 
     .result-card.highlight .result-number {
-      color: #fff;
-      font-size: 2.5rem;
+      color: var(--bg);
+      font-size: 3rem;
     }
 
     .result-card .result-label {
-      font-size: 0.85rem;
-      color: #666;
+      font-size: 0.8rem;
+      color: var(--text-muted);
       margin-top: 0.5rem;
-      font-weight: 600;
+      font-weight: 500;
+      letter-spacing: 0.3px;
     }
 
     .result-card.highlight .result-label {
-      color: rgba(255,255,255,0.8);
+      color: rgba(8, 8, 10, 0.6);
+      font-weight: 700;
     }
 
     .calc-footnote {
       margin-top: 1.5rem;
-      font-size: 0.78rem;
-      color: #999;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.5;
       line-height: 1.5;
-      grid-column: 1 / -1;
-    }
-
-    @media (max-width: 768px) {
-      .calc-layout {
-        grid-template-columns: 1fr;
-      }
-      .calc-results {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .calc-results {
-        grid-template-columns: 1fr;
-      }
-      .result-card.highlight {
-        grid-column: auto;
-      }
     }
 
     /* ── CTA ── */
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
     .cta {
-      background: #4f46e5;
-      border-radius: 16px;
       text-align: center;
-      padding: 4rem 2rem;
-      margin: 2rem auto;
-      max-width: 1100px;
-      color: #fff;
+      padding: 6rem 2.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
     }
 
     .cta h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 0.75rem;
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .cta h2 em {
+      font-style: italic;
+      color: var(--accent);
     }
 
     .cta p {
-      font-size: 1.1rem;
-      opacity: 0.85;
-      max-width: 540px;
-      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
     }
 
     .cta .fine-print {
-      margin-top: 0.75rem;
-      font-size: 0.8rem;
-      opacity: 0.6;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.5;
     }
 
-    .btn-white {
+    .btn-cta {
       display: inline-block;
-      background: #fff;
-      color: #4f46e5;
+      background: var(--accent);
+      color: var(--bg);
       font-size: 1rem;
       font-weight: 700;
-      padding: 0.85rem 2.25rem;
-      border-radius: 10px;
+      padding: 1rem 2.5rem;
+      border-radius: 6px;
       text-decoration: none;
-      transition: background 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .btn-white:hover {
-      background: #f0effe;
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px var(--accent-glow);
     }
 
     /* ── Footer ── */
     footer {
+      border-top: 1px solid var(--border);
       text-align: center;
-      padding: 2.5rem 2rem;
-      font-size: 0.85rem;
-      color: #999;
+      padding: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      opacity: 0.5;
     }
 
     /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 4rem 2rem 3rem;
+        min-height: auto;
+      }
+      .hero h1 { font-size: 2.75rem; }
+      .hero-visual { display: none; }
+      .section-heading { font-size: 2rem; }
+      .use-cases-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step { border-right: none; border-bottom: 1px solid var(--border); }
+      .step:last-child { border-bottom: none; }
+      .proof-grid { grid-template-columns: 1fr; }
+      .calc-layout { grid-template-columns: 1fr; }
+      .objections-list { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 600px) {
       .hero h1 { font-size: 2rem; }
-      .section-heading { font-size: 1.5rem; }
-      .cta h2 { font-size: 1.5rem; }
-      .cta { margin: 2rem 1rem; }
+      .section-heading { font-size: 1.75rem; }
+      .cta h2 { font-size: 2rem; }
       .pain-grid { grid-template-columns: 1fr; }
-      .objections-list { grid-template-columns: 1fr; }
+      .calc-results { grid-template-columns: 1fr; }
+      .result-card.highlight { grid-column: auto; }
+      .nav-links a:not(.nav-cta) { display: none; }
     }
   </style>
 </head>
@@ -588,89 +938,136 @@
   <!-- Nav -->
   <nav>
     <a href="#" class="logo">Acme Analytics</a>
-    <a href="#cta" class="nav-cta">Try It Free</a>
+    <div class="nav-links">
+      <a href="#use-cases">Use Cases</a>
+      <a href="#roi">ROI Calculator</a>
+      <a href="#cta" class="nav-cta">Try It Free</a>
+    </div>
   </nav>
 
   <!-- Hero -->
   <div class="hero">
-    <div class="hero-eyebrow">Built for growth teams, not enterprise committees</div>
-    <h1>Your CEO just asked <span>"what's our CAC?"</span> — can you answer?</h1>
-    <p>Acme Analytics pulls your Google Ads, Meta, email, and CRM data into one dashboard so you can answer hard questions in seconds, not hours of spreadsheet wrangling.</p>
-    <div class="btn-group">
-      <a href="#cta" class="btn-primary">Start Free for 14 Days</a>
-      <a href="#use-cases" class="btn-secondary">See Use Cases</a>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Built for growth teams, not enterprise committees</div>
+      <h1>Your CEO just asked <em>"what's our CAC?"</em> &mdash; can you answer?</h1>
+      <p class="hero-sub">Acme Analytics pulls your Google Ads, Meta, email, and CRM data into one dashboard so you can answer hard questions in seconds, not hours of spreadsheet wrangling.</p>
+      <div class="btn-group">
+        <a href="#cta" class="btn-primary">Start Free for 14 Days</a>
+        <a href="#use-cases" class="btn-secondary">See Use Cases</a>
+      </div>
+      <p class="fine-print">No credit card. Connects in under an hour. Cancel anytime.</p>
     </div>
-    <p class="fine-print">No credit card. Connects in under an hour. Cancel anytime.</p>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="hero-card-title">Cross-Channel Overview</span>
+          <span class="hero-card-badge">Live</span>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <div class="value green">$42</div>
+            <div class="label">Blended CAC</div>
+          </div>
+          <div class="hero-metric">
+            <div class="value warm">3.2x</div>
+            <div class="label">ROAS (7-day)</div>
+          </div>
+          <div class="hero-metric">
+            <div class="value">$18.4k</div>
+            <div class="label">MRR Attributed</div>
+          </div>
+          <div class="hero-metric">
+            <div class="value green">+12%</div>
+            <div class="label">vs. Last Week</div>
+          </div>
+          <div class="hero-sparkline">
+            <div class="sparkline-header">
+              <span class="label">Daily Conversions (14d)</span>
+              <span class="value">+24%</span>
+            </div>
+            <div class="sparkline-bar">
+              <span style="height:40%"></span>
+              <span style="height:35%"></span>
+              <span style="height:50%"></span>
+              <span style="height:45%"></span>
+              <span style="height:30%"></span>
+              <span style="height:55%"></span>
+              <span style="height:60%"></span>
+              <span style="height:50%"></span>
+              <span style="height:65%"></span>
+              <span style="height:70%"></span>
+              <span style="height:60%"></span>
+              <span style="height:80%"></span>
+              <span style="height:90%"></span>
+              <span style="height:100%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Sound Familiar? (Pain Points) -->
+  <!-- Pain Points -->
   <div class="pain">
-    <div class="pain-inner">
+    <div class="section-inner reveal">
       <p class="section-label">Sound Familiar?</p>
-      <h2 class="section-heading">You're running 5 channels with zero unified data</h2>
+      <h2 class="section-heading">You're running 5 channels with<br>zero unified data</h2>
       <p class="section-sub">You're the growth team. Maybe you <em>are</em> the growth team. And you're spending half your week on reporting instead of running experiments.</p>
 
       <div class="pain-grid">
         <div class="pain-card">
-          <div class="pain-icon">&#x1F4CB;</div>
-          <div>
-            <h3>Monday morning spreadsheet hell</h3>
-            <p>You're copy-pasting numbers from Google Ads, Meta Business Suite, Mailchimp, and HubSpot into a Google Sheet. Every. Single. Week.</p>
-          </div>
+          <div class="pain-number">01</div>
+          <h3>Monday morning spreadsheet hell</h3>
+          <p>You're copy-pasting numbers from Google Ads, Meta Business Suite, Mailchimp, and HubSpot into a Google Sheet. Every. Single. Week.</p>
         </div>
         <div class="pain-card">
-          <div class="pain-icon">&#x1F914;</div>
-          <div>
-            <h3>"Should we shift budget to paid social?"</h3>
-            <p>You have a gut feeling, but no cross-channel data to back it up. So you guess. And sometimes you guess wrong.</p>
-          </div>
+          <div class="pain-number">02</div>
+          <h3>"Should we shift budget to paid social?"</h3>
+          <p>You have a gut feeling, but no cross-channel data to back it up. So you guess. And sometimes you guess wrong.</p>
         </div>
         <div class="pain-card">
-          <div class="pain-icon">&#x1F4C9;</div>
-          <div>
-            <h3>A campaign tanks and you don't know why</h3>
-            <p>By the time you notice the numbers dropped, you've already burned through a week of budget. There was no alert, no flag — just a sinking feeling on Thursday.</p>
-          </div>
+          <div class="pain-number">03</div>
+          <h3>A campaign tanks and you don't know why</h3>
+          <p>By the time you notice the numbers dropped, you've already burned through a week of budget. There was no alert, no flag &mdash; just a sinking feeling on Thursday.</p>
         </div>
         <div class="pain-card">
-          <div class="pain-icon">&#x1F3AF;</div>
-          <div>
-            <h3>Board meeting in 3 days, no clean data</h3>
-            <p>Your investors want CAC, LTV, and channel breakdown. Your data lives in 6 different tools. You're about to pull an all-nighter building slides.</p>
-          </div>
+          <div class="pain-number">04</div>
+          <h3>Board meeting in 3 days, no clean data</h3>
+          <p>Your investors want CAC, LTV, and channel breakdown. Your data lives in 6 different tools. You're about to pull an all-nighter building slides.</p>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Use Cases -->
-  <section id="use-cases">
+  <div class="section-inner reveal" id="use-cases">
     <p class="section-label">Built For Your Actual Day</p>
     <h2 class="section-heading">The stuff you'd actually use it for</h2>
     <p class="section-sub">Not a feature list. These are the real scenarios that make growth marketers sign up.</p>
 
     <div class="use-cases-grid">
       <div class="use-case-card">
-        <div class="scenario">Investor update</div>
+        <div class="scenario">Investor Update</div>
         <h3>Pull a board-ready report in 2 minutes</h3>
-        <p>CAC by channel, MRR attribution, campaign ROI — all in one view. Export it. Drop it in your deck. Done before your coffee gets cold.</p>
+        <p>CAC by channel, MRR attribution, campaign ROI &mdash; all in one view. Export it. Drop it in your deck. Done before your coffee gets cold.</p>
       </div>
       <div class="use-case-card">
-        <div class="scenario">Budget call</div>
+        <div class="scenario">Budget Call</div>
         <h3>Know exactly where to shift your next $1,000</h3>
-        <p>AI looks at your cross-channel performance and tells you in plain English: "Shift 20% from search to Meta — your CPA is 3x lower there this week."</p>
+        <p>AI looks at your cross-channel performance and tells you in plain English: "Shift 20% from search to Meta &mdash; your CPA is 3x lower there this week."</p>
       </div>
       <div class="use-case-card">
-        <div class="scenario">Campaign launch</div>
+        <div class="scenario">Campaign Launch</div>
         <h3>Catch a failing experiment before it eats your budget</h3>
-        <p>Set a threshold. If CPA spikes or CTR drops below your target, you get a Slack alert instantly — not a surprise in next week's report.</p>
+        <p>Set a threshold. If CPA spikes or CTR drops below your target, you get a Slack alert instantly &mdash; not a surprise in next week's report.</p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- Address Skepticism -->
+  <!-- Objections -->
   <div class="objections">
-    <div class="objections-inner">
+    <div class="section-inner reveal">
       <p class="section-label">Yeah, But...</p>
       <h2 class="section-heading">We know what you're thinking</h2>
       <p class="section-sub">You've been burned by tools that promise "AI-powered insights" and deliver a glorified pie chart. Fair. Here's the honest version.</p>
@@ -678,26 +1075,26 @@
       <div class="objections-list">
         <div class="objection">
           <div class="question">"I don't have time to set up another tool."</div>
-          <div class="answer">OAuth into your ad accounts, connect your CRM, done. Most teams are live in under an hour. No engineering tickets, no CSV uploads, no "implementation specialist" calls.</div>
+          <div class="answer">OAuth into your ad accounts, connect your CRM, done. Most teams are live in <strong>under an hour</strong>. No engineering tickets, no CSV uploads, no "implementation specialist" calls.</div>
         </div>
         <div class="objection">
           <div class="question">"We can't afford enterprise analytics pricing."</div>
-          <div class="answer">We're not Looker. We're not Tableau. Our startup plan starts at $49/mo because we built this for teams that count every dollar — just like you.</div>
+          <div class="answer">We're not Looker. We're not Tableau. Our startup plan starts at <strong>$49/mo</strong> because we built this for teams that count every dollar &mdash; just like you.</div>
         </div>
         <div class="objection">
           <div class="question">"AI recommendations? Sounds like a gimmick."</div>
-          <div class="answer">No black boxes. Every recommendation shows you the data it's based on. If it says "shift budget to Meta," it shows you the CPAs, conversion rates, and trend lines behind that call. You decide.</div>
+          <div class="answer">No black boxes. Every recommendation shows you the data it's based on. If it says "shift budget to Meta," it shows you the <strong>CPAs, conversion rates, and trend lines</strong> behind that call. You decide.</div>
         </div>
         <div class="objection">
           <div class="question">"I already have Google Sheets and it works fine."</div>
-          <div class="answer">It works. But "fine" is costing you 5+ hours a week on manual pulls and formatting. That's 5 hours you could spend on experiments that actually move MRR.</div>
+          <div class="answer">It works. But "fine" is costing you <strong>5+ hours a week</strong> on manual pulls and formatting. That's 5 hours you could spend on experiments that actually move MRR.</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- How It Works -->
-  <section>
+  <div class="section-inner reveal">
     <p class="section-label">Setup</p>
     <h2 class="section-heading">Live in under an hour. Seriously.</h2>
     <p class="section-sub">No procurement process. No 6-week onboarding. No "let's schedule a kickoff."</p>
@@ -711,7 +1108,7 @@
       <div class="step">
         <div class="step-number">2</div>
         <h3>See your dashboard</h3>
-        <p>Data flows in automatically. Your cross-channel dashboard is ready — no configuration needed.</p>
+        <p>Data flows in automatically. Your cross-channel dashboard is ready &mdash; no configuration needed.</p>
       </div>
       <div class="step">
         <div class="step-number">3</div>
@@ -719,26 +1116,26 @@
         <p>Within an hour, AI surfaces your first recommendation: where you're overspending, what's underperforming, and what to try next.</p>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- Social Proof -->
   <div class="proof">
-    <div class="proof-inner">
+    <div class="section-inner reveal">
       <p class="section-label">From People Like You</p>
       <h2 class="section-heading">Growth marketers who stopped guessing</h2>
 
       <div class="proof-grid">
         <div class="proof-card">
           <blockquote>"I used to spend every Monday morning pulling data from 4 platforms into a spreadsheet. Now I open Acme and everything's already there. I got 5 hours of my week back."</blockquote>
-          <div class="attribution">Sarah K. — Growth Lead, Series A SaaS</div>
+          <div class="attribution">Sarah K. &mdash; Growth Lead, Series A SaaS</div>
         </div>
         <div class="proof-card">
           <blockquote>"Our CEO asked for CAC by channel during a board prep. I pulled it up on Acme in 30 seconds. That one moment justified the entire subscription."</blockquote>
-          <div class="attribution">Marcus T. — Head of Growth, B2B Startup</div>
+          <div class="attribution">Marcus T. &mdash; Head of Growth, B2B Startup</div>
         </div>
         <div class="proof-card">
           <blockquote>"The AI told me to shift $2K from search to Meta. I was skeptical, but the data was right there. CPA dropped 40% that week."</blockquote>
-          <div class="attribution">Priya R. — Marketing Manager, Seed-Stage Startup</div>
+          <div class="attribution">Priya R. &mdash; Marketing Manager, Seed-Stage</div>
         </div>
       </div>
     </div>
@@ -746,60 +1143,64 @@
 
   <!-- ROI Calculator -->
   <div class="roi-calc" id="roi">
-    <p class="section-label">Calculate Your ROI</p>
-    <h2 class="section-heading">See what Acme saves you — with your actual numbers</h2>
-    <p class="section-sub">Drag the sliders. Watch the math. Then ask yourself if $49/mo is worth it.</p>
+    <div class="section-inner reveal">
+      <p class="section-label">Calculate Your ROI</p>
+      <h2 class="section-heading">See what Acme saves you &mdash;<br>with your actual numbers</h2>
+      <p class="section-sub">Drag the sliders. Watch the math. Then ask yourself if $49/mo is worth it.</p>
 
-    <div class="calc-layout">
-      <div class="calc-inputs">
-        <div class="slider-group">
-          <label>Hours spent on reporting per week <span class="slider-value" id="hours-display">5 hrs</span></label>
-          <input type="range" id="hours" min="1" max="20" value="5" step="1">
+      <div class="calc-layout">
+        <div class="calc-inputs">
+          <div class="slider-group">
+            <label>Hours spent on reporting per week <span class="slider-value" id="hours-display">5 hrs</span></label>
+            <input type="range" id="hours" min="1" max="20" value="5" step="1">
+          </div>
+          <div class="slider-group">
+            <label>Monthly ad spend (all channels) <span class="slider-value" id="spend-display">$5,000</span></label>
+            <input type="range" id="spend" min="1000" max="50000" value="5000" step="1000">
+          </div>
+          <div class="slider-group">
+            <label>Number of marketing channels <span class="slider-value" id="channels-display">4</span></label>
+            <input type="range" id="channels" min="1" max="8" value="4" step="1">
+          </div>
         </div>
-        <div class="slider-group">
-          <label>Monthly ad spend (all channels) <span class="slider-value" id="spend-display">$5,000</span></label>
-          <input type="range" id="spend" min="1000" max="50000" value="5000" step="1000">
-        </div>
-        <div class="slider-group">
-          <label>Number of marketing channels <span class="slider-value" id="channels-display">4</span></label>
-          <input type="range" id="channels" min="1" max="8" value="4" step="1">
-        </div>
-      </div>
 
-      <div>
-        <div class="calc-results">
-          <div class="result-card">
-            <div class="result-number" id="result-hours">208 hrs</div>
-            <div class="result-label">Hours saved per year</div>
+        <div>
+          <div class="calc-results">
+            <div class="result-card">
+              <div class="result-number" id="result-hours">208 hrs</div>
+              <div class="result-label">Hours saved per year</div>
+            </div>
+            <div class="result-card">
+              <div class="result-number" id="result-time-value">$15,600</div>
+              <div class="result-label">Value of time saved/yr</div>
+            </div>
+            <div class="result-card">
+              <div class="result-number" id="result-ad-savings">$10,800</div>
+              <div class="result-label">Ad spend saved per year</div>
+            </div>
+            <div class="result-card">
+              <div class="result-number" id="result-roi">45x</div>
+              <div class="result-label">Return on $588/yr</div>
+            </div>
+            <div class="result-card highlight">
+              <div class="result-number" id="result-total">$25,812</div>
+              <div class="result-label">Net savings per year (after Acme cost)</div>
+            </div>
           </div>
-          <div class="result-card">
-            <div class="result-number" id="result-time-value">$15,600</div>
-            <div class="result-label">Value of time saved/yr</div>
-          </div>
-          <div class="result-card">
-            <div class="result-number" id="result-ad-savings">$10,800</div>
-            <div class="result-label">Ad spend saved per year</div>
-          </div>
-          <div class="result-card">
-            <div class="result-number" id="result-roi">45x</div>
-            <div class="result-label">Return on $588/yr</div>
-          </div>
-          <div class="result-card highlight">
-            <div class="result-number" id="result-total">$25,812</div>
-            <div class="result-label">Net savings per year (after Acme cost)</div>
-          </div>
+          <p class="calc-footnote">Based on 80% reporting automation, $75/hr marketer rate, and 15% avg. ad spend improvement from AI-driven reallocation. Your results may vary.</p>
         </div>
-        <p class="calc-footnote">Based on 80% reporting automation, $75/hr marketer rate, and 15% avg. ad spend improvement from AI-driven reallocation. Your results may vary.</p>
       </div>
     </div>
   </div>
 
   <!-- CTA -->
-  <div class="cta" id="cta">
-    <h2>You've got a board meeting coming up.<br>Be ready this time.</h2>
-    <p>Connect your tools, get your first insight in under an hour, and stop guessing where your budget should go.</p>
-    <a href="#" class="btn-white">Start Your Free 14-Day Trial</a>
-    <p class="fine-print">No credit card required. Startup-friendly pricing after trial.</p>
+  <div class="cta-section" id="cta">
+    <div class="cta reveal">
+      <h2>You've got a board meeting coming up.<br><em>Be ready this time.</em></h2>
+      <p>Connect your tools, get your first insight in under an hour, and stop guessing where your budget should go.</p>
+      <a href="#" class="btn-cta">Start Your Free 14-Day Trial</a>
+      <p class="fine-print">No credit card required. Startup-friendly pricing after trial.</p>
+    </div>
   </div>
 
   <!-- Footer -->
@@ -808,6 +1209,7 @@
   </footer>
 
   <script>
+    // ── ROI Calculator ──
     (function() {
       var hoursEl = document.getElementById('hours');
       var spendEl = document.getElementById('spend');
@@ -822,29 +1224,24 @@
         var spend = parseInt(spendEl.value);
         var channels = parseInt(channelsEl.value);
 
-        // Update slider displays
         document.getElementById('hours-display').textContent = hours + ' hrs';
         document.getElementById('spend-display').textContent = '$' + spend.toLocaleString('en-US');
         document.getElementById('channels-display').textContent = channels;
 
-        // Time savings
         var hoursSavedWeek = hours * 0.8;
         var hoursSavedYear = hoursSavedWeek * 52;
         var timeSavedYear = hoursSavedYear * 75;
 
-        // Ad spend savings
         var channelMultiplier = 1 + (channels - 1) * 0.03;
         var improvement = Math.min(0.15 * channelMultiplier, 0.20);
         var adSavedMonth = spend * improvement;
         var adSavedYear = adSavedMonth * 12;
 
-        // Total ROI
         var acmeCost = 49 * 12;
         var totalSavings = timeSavedYear + adSavedYear;
         var netSavings = totalSavings - acmeCost;
         var roiMultiple = Math.round(totalSavings / acmeCost);
 
-        // Update results
         document.getElementById('result-hours').textContent = Math.round(hoursSavedYear) + ' hrs';
         document.getElementById('result-time-value').textContent = fmt(timeSavedYear);
         document.getElementById('result-ad-savings').textContent = fmt(adSavedYear);
@@ -855,8 +1252,22 @@
       hoursEl.addEventListener('input', calculate);
       spendEl.addEventListener('input', calculate);
       channelsEl.addEventListener('input', calculate);
-
       calculate();
+    })();
+
+    // ── Scroll reveal ──
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+      reveals.forEach(function(el) { observer.observe(el); });
     })();
   </script>
 
