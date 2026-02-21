@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme Analytics — AI-Powered Marketing Analytics</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+      color: #1a1a2e;
+      line-height: 1.6;
+      background: #fff;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #4f46e5;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    nav a.nav-cta {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #4f46e5;
+      text-decoration: none;
+      border: 2px solid #4f46e5;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a.nav-cta:hover {
+      background: #4f46e5;
+      color: #fff;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: #1a1a2e;
+    }
+
+    .hero h1 span {
+      color: #4f46e5;
+    }
+
+    .hero p {
+      margin-top: 1.25rem;
+      font-size: 1.2rem;
+      color: #555;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero .btn-group {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: #4f46e5;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: #f0effe;
+      color: #4f46e5;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #e0defe;
+    }
+
+    /* ── Section shared ── */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #4f46e5;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── What It Does ── */
+    .features {
+      background: #fafafa;
+      border-radius: 0;
+    }
+
+    .features-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid #e8e8ee;
+      border-radius: 12px;
+      padding: 2rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 4px 24px rgba(79, 70, 229, 0.08);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: #f0effe;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    /* ── Why It Matters ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .why-item {
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .why-stat {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: #4f46e5;
+      line-height: 1;
+    }
+
+    .why-item h4 {
+      margin-top: 0.75rem;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .why-item p {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: #4f46e5;
+      border-radius: 16px;
+      text-align: center;
+      padding: 4rem 2rem;
+      margin: 2rem auto;
+      max-width: 1100px;
+      color: #fff;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-white {
+      display: inline-block;
+      background: #fff;
+      color: #4f46e5;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.85rem 2.25rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-white:hover {
+      background: #f0effe;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      font-size: 0.85rem;
+      color: #999;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .section-heading { font-size: 1.5rem; }
+      .cta h2 { font-size: 1.5rem; }
+      .cta { margin: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#" class="logo">Acme Analytics</a>
+    <a href="#cta" class="nav-cta">Get Started</a>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Turn campaign data into <span>actionable insights</span></h1>
+    <p>Acme Analytics uses AI to help marketing teams understand what's working, what's not, and where to spend their next dollar.</p>
+    <div class="btn-group">
+      <a href="#cta" class="btn-primary">Start Free Trial</a>
+      <a href="#features" class="btn-secondary">See How It Works</a>
+    </div>
+  </div>
+
+  <!-- What It Does -->
+  <div class="features" id="features">
+    <div class="features-inner">
+      <p class="section-label">What It Does</p>
+      <h2 class="section-heading">Everything your marketing team needs in one dashboard</h2>
+      <p class="section-sub">Connect your ad platforms, email tools, and CRM — Acme Analytics unifies your data and surfaces the insights that matter.</p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#x1F4CA;</div>
+          <h3>Unified Reporting</h3>
+          <p>Pull data from Google Ads, Meta, email, and 50+ other sources into a single real-time dashboard.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#x1F9E0;</div>
+          <h3>AI-Powered Recommendations</h3>
+          <p>Get plain-English suggestions on budget allocation, audience targeting, and creative performance.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#x26A1;</div>
+          <h3>Automated Alerts</h3>
+          <p>Know instantly when a campaign underperforms or a metric spikes — no more manual checking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why It Matters -->
+  <section id="why">
+    <p class="section-label">Why It Matters</p>
+    <h2 class="section-heading">Marketing teams move faster with better data</h2>
+    <p class="section-sub">Stop spending hours in spreadsheets. Acme Analytics gives your team clarity so you can focus on strategy, not data wrangling.</p>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-stat">5x</div>
+        <h4>Faster Reporting</h4>
+        <p>Automated dashboards replace hours of manual data pulls every week.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-stat">30%</div>
+        <h4>Better ROAS</h4>
+        <p>Teams using AI recommendations see measurable improvements in ad spend efficiency.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-stat">1 hr</div>
+        <h4>Setup Time</h4>
+        <p>Connect your tools and get your first insights in under an hour — no engineering required.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta" id="cta">
+    <h2>Ready to make smarter marketing decisions?</h2>
+    <p>Join hundreds of marketing teams already using Acme Analytics to optimize their campaigns.</p>
+    <a href="#" class="btn-white">Start Your Free 14-Day Trial</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Acme Analytics. All rights reserved.
+  </footer>
+
+</body>
+</html>
